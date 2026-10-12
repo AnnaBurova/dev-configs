@@ -38,8 +38,8 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ### Added
 
-- Created initial project structure.
-- Initialized the `new-python-package` repository.
-- Prepared the foundation for future modules and documentation.
+- Initialize the `new-python-package` repository and `src/package_name` package layout.
+- Configure PEP 621 package metadata, Hatchling build backend, and Python `>=3.11` support.
+- Prepare the package foundation, metadata attributes, and project documentation.
 
-> *The very first commit of the NewtCode project.*
+> *The very first release of the NewtCode project.*
