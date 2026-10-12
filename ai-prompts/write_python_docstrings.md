@@ -9,18 +9,33 @@ Rules:
     Write EVERYTHING strictly in English (including docstrings, parameter descriptions, examples, and inline comments).
 2. **Preserve Code Logic:**
     Do not alter the functional logic of the provided code unless fixing a signature or docstring mismatch.
-3. **Pylance / VS Code Formatting:**
-    - Start the docstring's first line with `""" ## <Short summary sentence.>` so VS Code renders it as a clean header.
-        Always end the summary line with a period.
+3. **Pylance / VS Code Formatting (Functions & Methods):**
+    - Start the first line with `"""## <Short summary sentence.>` (no space between `"""` and `##`)
+    so VS Code renders it as a clean header.
+    Always end the summary line with a period.
+    - Leave a blank line before the closing `"""` in multi-line docstrings.
     - Use `<br>` at the end of lines inside `Args:`, `Returns:`, and `Raises:` whenever a hard line break is required
-        in VS Code hover tooltips.
+    in VS Code hover tooltips.
     - Wrap code identifiers, parameter names, expressions, and inline snippets in single backticks
-        (e.g., `` `param1` ``, `` `stop=True` ``, `` `SystemExit(1)` ``).
-        Keep standard prose literals like `True`, `False`, and `None` plain (without backticks) inside standard phrase lines.
-4. **Modules & Classes:**
-    - For module-level and class docstrings, follow the exact same `""" ## <Short summary sentence.>` header convention
-        followed by an optional multi-line overview, omitting `Args:`, `Returns:`, and `Raises:`.
-5. **Section Structure:**
+    (e.g., `` `param1` ``, `` `stop=True` ``, `` `SystemExit(1)` ``).
+    Keep standard prose literals like `True`, `False`, and `None` plain (without backticks) inside standard phrase lines.
+4. **Module-Level Docstrings:**
+    - Do NOT use `##` in module-level docstrings.
+    - Preserve existing module headers (`Author:`, `Created:`, `Classes:`, `Constants:`, `Functions:`)
+    or follow the module header template:
+        ```python
+        """<Short module summary.>
+
+        Author: NewtCode Anna Burova
+        Created: YYYY-MM
+
+        Functions:
+            def function_name(
+                param1: type,
+                ) -> return_type
+        """
+        ```
+5. **Section Structure (Functions & Methods):**
     Use only the applicable sections in this exact order: `Args`, `Returns`, `Raises`, `Examples`.
     Omit `Args` if the function takes no parameters, and omit `Raises` if it raises no exceptions.
 6. **Reusable Phrase Bank:**
@@ -35,7 +50,7 @@ def docstring_example(
         *args: object,
         **kwargs: object,
         ) -> tuple[int, str]:
-    """ ## Short description of what the function does.
+    """## Short description of what the function does.
 
     An optional longer description explaining behavior, edge cases,
     and design nuances across multiple lines.
@@ -49,13 +64,16 @@ def docstring_example(
             def function_call() -> None:
                 return None
             function_call()
+
         param2 (str):
             Description of the second parameter.<br>
             Defaults to "Unknown".
+
         *args (object):
-            Variable length positional arguments.
+            Variable-length positional arguments.
+
         **kwargs (object):
-            Variable length keyword arguments.
+            Variable-length keyword arguments.
 
     Returns:
         out (tuple[int, str]):
@@ -65,16 +83,17 @@ def docstring_example(
         SystemExit:
             If an error occurs and `stop=True`.<br>
             Terminates with code 1.
+
         ValueError:
             If `param1` is less than zero or `param2` is empty.
 
     Examples:
         ```python
-        Newt.function({3, 1, 2})
-        # Output: '{1, 2, 3}'
+        Newt.docstring_example(42, "hello")
+        # Output: (42, 'hello')
 
-        Newt.function(42)
-        # Output: '42'
+        Newt.docstring_example(1)
+        # Output: (1, 'Unknown')
         ```
     """
 ```
@@ -85,7 +104,7 @@ def docstring_example(
 
 Place after `<br>` in `Args:`:
 
-- `Defaults to empty string.`
+- `Defaults to an empty string.`
 - `Defaults to 0 (the first element).`
 - `Defaults to 5.`
 - `Defaults to None.`
@@ -130,7 +149,7 @@ For other return types, follow the exact `out (<type>):` structure:
 - For `-> tuple[...]`:
     ```text
     Returns:
-        out (tuple):
+        out (tuple[int, str]):
             A tuple containing multiple results.
     ```
 
@@ -138,14 +157,13 @@ For other return types, follow the exact `out (<type>):` structure:
 
 Include only those actually raised in the code:
 
-- If user presses Ctrl+C (KeyboardInterrupt).
-- If user enters x to exit.
-- If no valid selection is made after 5 attempts.
-- If directories do not match.
-- If an error occurs and `stop=True`.
-- Terminates with code 1.
+- "If the user presses Ctrl+C (`KeyboardInterrupt`)."
+- "If the user enters `x` to exit."
+- "If no valid selection is made after 5 attempts."
+- "If directories do not match."
+- "If an error occurs and `stop=True`."
 
-Always place as the final line under `SystemExit:`
+- "Terminates with code 1." (Always place as the final line under `SystemExit:`)
 
 ### Output Format
 
