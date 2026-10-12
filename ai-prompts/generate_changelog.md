@@ -57,7 +57,7 @@ Rules:
     Focus strictly on the library's public API, parameters, runtime behavior, bug fixes, and removed features.
     State both what changed and its practical guarantee or behavior
     (e.g., "Add `stringify_value()` to safely serialize arbitrary objects without raising `TypeError` on unprintable types").
-3. **Strict Exclusions:** Do NOT include (except as specified in Rule 10 for Initial Bootstrap):
+3. **Strict Exclusions:** Do NOT include:
     - Internal file creation, renaming, or directory restructuring.
     - Documentation files (`README.md`, `CONTRIBUTING.md`, `INSTALLATION.md`, `CHANGELOG.md`)
     or changes to `CHANGELOG.md` itself within the diff.
@@ -93,27 +93,21 @@ Rules:
     behavioral guarantees, default values, type-matching rules, fallback mechanisms, or edge-case handling
     (e.g., how `None`, empty strings, unprintable objects, or `Path` instances are handled).
     Write `### Notes` in declarative, factual sentences (not imperative verbs) explaining the design contract.
-    Omit `### Notes` if the release has zero behavioral nuances or is an Initial Bootstrap or Maintenance-Only release.
-10. **Initial Bootstrap vs. Maintenance-Only Fallback:**
-    - **Initial Bootstrap:**
-        If the diff contains ONLY initial repository setup (`pyproject.toml`, empty `__init__.py` without functions/classes),
-        output ONLY the release header, date, an `### Added` section with 2-3 concise bullets
-        (covering PEP 621/build backend configuration, supported Python versions, package metadata/`__all__` initialization,
-        and runtime dependency policy), and `---`. Do not list `.md` files or add blockquotes.
-    - **Maintenance-Only:**
-        If the diff contains zero changes to the library source code (`src/<package_name>/`)
-        or runtime dependencies (only tests, CI, or docs), output ONLY the release header, date,
-        a single line `No user-facing changes (internal maintenance).`, and `---`:
-        ```markdown
-        ## [<VERSION>] Internal Maintenance
+    Omit `### Notes` if the release has zero behavioral nuances or is a Maintenance-Only release.
+10. **Maintenance-Only Fallback:**
+    If the diff contains zero changes to the library source code (`src/<package_name>/`)
+    or runtime dependencies (only tests, CI, or docs), output ONLY the release header, date,
+    a single line `No user-facing changes (internal maintenance).`, and `---`:
+    ```markdown
+    ## [<VERSION>] Internal Maintenance
 
-        **Date:** <YYYY-MM-DD>
+    **Date:** <YYYY-MM-DD>
 
-        No user-facing changes (internal maintenance).
+    No user-facing changes (internal maintenance).
 
-        ---
+    ---
 
-        ```
+    ```
 11. **Separator:**
     Always end the release block with a horizontal rule (`---`).
 
