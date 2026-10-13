@@ -21,6 +21,7 @@ authors = [
 # Add runtime dependencies here.
 # Keep this list empty if the package only uses the Python standard library.
 dependencies = [
+    "colorama==0.4.6",
 ]
 
 keywords = [
