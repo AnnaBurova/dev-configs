@@ -21,17 +21,38 @@ Rules:
     Keep standard prose literals like `True`, `False`, and `None` plain (without backticks) inside standard phrase lines.
 4. **Module-Level Docstrings:**
     - Do NOT use `##` in module-level docstrings.
-    - Preserve existing module headers (`Author:`, `Created:`, `Classes:`, `Constants:`, `Functions:`)
-    or follow the module header template:
+    - Preserve existing copyright comments (`### Copyright (c) YYYY Anna Burova`) and module headers
+    (`Author:`, `Created:`, `Classes:`, `Constants:`, `Functions:`), or follow the module header template
+    (omit unused sections such as `Classes:` or `Constants:` if not present in the module):
         ```python
+        ### Copyright (c) 2026 Anna Burova
         """<Short module summary.>
 
         Author: NewtCode Anna Burova
         Created: YYYY-MM
 
+        Classes:
+            ClassName
+                __init__(
+                    self,
+                    param1: type,
+                    ) -> None
+                __str__(self) -> str
+                __repr__(self) -> str
+                method_name(
+                    self,
+                    param1: type,
+                    ) -> return_type
+
+        Constants:
+            CONSTANT_NAME (type)
+
         Functions:
             def function_name(
                 param1: type,
+                param2: type = "Unknown",
+                *args: object,
+                **kwargs: object,
                 ) -> return_type
         """
         ```
@@ -162,7 +183,7 @@ Include only those actually raised in the code:
 - "If no valid selection is made after 5 attempts."
 - "If directories do not match."
 - "If an error occurs and `stop=True`."
-
+- "If the name is empty or contains only whitespace."
 - "Terminates with code 1." (Always place as the final line under `SystemExit:`)
 
 ### Output Format
