@@ -1,5 +1,5 @@
 // Place key bindings in this file to override the defaults:
-// C:\Users\USER_NAME\AppData\Roaming\Code\User\keybindings.json
+// %APPDATA%\Code\User\keybindings.json
 // Shift + Alt + F2 = Opens this file
 [
   {
@@ -44,5 +44,9 @@
     "key": "ctrl+/",
     "command": "-editor.action.commentLine",
     "when": "editorTextFocus && !editorReadonly"
+  },
+  {
+    "key": "shift+alt+f6",
+    "command": "git.diff.stageHunk"
   }
 ]
