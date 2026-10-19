@@ -1,0 +1,16 @@
+// Place Agents settings in this file to override the defaults:
+// %APPDATA%\Code\User\settings.json
+{
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false,
+    "python": false,
+  },
+  "chat.tools.terminal.ignoreDefaultAutoApproveRules": true,
+  "chat.tools.terminal.autoApprove": {
+    "git --no-pager diff": true,
+    "git --no-pager tag": true,
+  },
+}
