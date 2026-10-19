@@ -4,6 +4,7 @@ Created: 2026-10
 # --------------------------------------------------------------------- -------
 
 WinGet search XXX
+WinGet install --id XXX
 
 # --------------------------------------------------------------------- -------
 
@@ -47,14 +48,6 @@ WinGet install --id 9NF8H0H7WMLT
 
 # HWiNFO System Information, Monitoring and Diagnostics
 WinGet install --id REALiX.HWiNFO
-
-# --------------------------------------------------------------------- -------
-
-# GlobalDev AI for Ollama
-WinGet install --id 9MZJ0249QJSL
-
-# Ollama
-WinGet install --id Ollama.Ollama
 
 # --------------------------------------------------------------------- -------
 
