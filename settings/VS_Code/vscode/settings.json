@@ -546,7 +546,7 @@
 
   // ----- Ruff linter settings --------------------------------------- ------- ------------------- --------------------
 
-  "ruff.lineLength": 100,
+  "ruff.lineLength": 100,  // Ruff E501
 
   "ruff.lint.extendSelect": [
     "ALL",
