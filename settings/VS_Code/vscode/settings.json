@@ -164,7 +164,8 @@
   "editor.rulers": [
     { "column":  72, "color": "#4CAF50" },  // Green: prose / documentation
     { "column":  79, "color": "#42A5F5" },  // Blue: PEP 8 Python code
-    { "column":  80                       },  // Gray: traditional reference
+    { "column":  80,                    },  // Gray: traditional reference
+    // { "column":  88,                    },  // Gray: Ruff E501
     { "column": 100, "color": "#FFB300" },  // Amber: modern team limit
     { "column": 120, "color": "#EF5350" },  // Red: personal maximum / wrap limit
   ],
@@ -449,15 +450,15 @@
   //   Symbols for Legacy Computing (U+1FB00-U+1FBFF)
   // """
   //  ▁  ▂  ▃  ▄  ▅  ▆  ▇  █
-
+  //
   //  ░  ▒  ▓  █
-
+  //
   //  ▀  ▄  ▌  ▐
-
+  //
   //  ▖  ▗  ▘  ▝  ▚  ▞
-
+  //
   //  Download: █ █ █ █ █ █ █ █ ░ ░ 80%
-
+  //
   //              
   // """
   // This will typically result in better rendering with continuous lines,
@@ -542,6 +543,33 @@
   // true  = Show completions for symbols that can be imported automatically.
   // false = Show completions only for symbols already imported or defined in scope. (Default)
   "python.analysis.autoImportCompletions": true,
+
+  // ----- Ruff linter settings --------------------------------------- ------- ------------------- --------------------
+
+  "ruff.lineLength": 100,
+
+  "ruff.lint.extendSelect": [
+    "ALL",
+  ],
+
+  "ruff.lint.ignore": [
+    "I001",  // Import block is un-sorted or un-formatted
+    "N812",  // Lowercase functions imported as non-lowercase
+    "T201",  // print found
+    "TD002",  // Missing author in TODO
+    "TD003",  // Missing issue link in TODO
+  ],
+
+  "ruff.configuration": {
+    "lint": {
+      "per-file-ignores": {
+        "**/tests/**/test_*.py": [
+          "S101",  // Use of assert detected
+          "FBT001",  // Boolean-typed positional argument in function definition
+        ],
+      },
+    },
+  },
 
   // ----- Gremlins: highlights invisible and suspicious Unicode ------ ------- ------------------- --------------------
 
@@ -765,6 +793,8 @@
 
   // Additional import search resolution paths.
   "python.analysis.extraPaths": [
+    "./dev-configs/new-python-package/src",
+    "./dev-newtutils/src",
   ],
 
   // Paths of directories or files that should not be included.
@@ -798,26 +828,14 @@
     // "files.encoding": "utf8bom",
   },
 
-  "[powershell]": {
-    "gremlins.characters": {
-      //  `
-      "0060": { "level": "none", "description": "Grave accent" },
-    },
-    // Chocolatey .ps1 scripts must use UTF-8 with BOM for Windows PowerShell 5.1.
-    // "files.encoding": "utf8bom",
-  },
-
-  "[markdown]": {
-    // Markdown hard line breaks use two or more trailing spaces.
-    // "files.trimTrailingWhitespace": false,
-    // "editor.trimAutoWhitespace": false,
+  "[markdown][skill][powershell][python][instructions]": {
     "gremlins.characters": {
       //  `
       "0060": { "level": "none", "description": "Grave accent" },
     },
   },
 
-  "[plaintext]": {
+  "[markdown][plaintext]": {
     // "files.trimTrailingWhitespace": false,
     // "editor.trimAutoWhitespace": false,
   },
